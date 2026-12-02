@@ -10,6 +10,7 @@ public class Cabling extends Main{
 	public boolean isNew = true;
 	public int changedVals = 0;
 	public double tol = 4;
+	public boolean isConnected = false;
 	
 	private int Mx = 0;
 	private int My = 0;
@@ -45,6 +46,7 @@ public class Cabling extends Main{
 			{
 				Voltage = super.cable.get(i).Voltage;
 				Current = super.cable.get(i).Current;
+				isConnected = true;
 			}
 		}
 		//power
@@ -54,6 +56,7 @@ public class Cabling extends Main{
 			if ((super.power.get(i).Ox == x.get(0) && super.power.get(i).Oy - 18 == y.get(0)) || (super.power.get(i).Ox == x.get(x.size() - 1) && super.power.get(i).Oy - 18 == y.get(y.size() - 1)))
 			{
 				Voltage = super.power.get(i).Voltage;
+				isConnected = true;
 				if (i != 0)
 				{
 					isNew = false;
@@ -71,6 +74,7 @@ public class Cabling extends Main{
 			{
 				Voltage = super.resists.get(i).Voltage;
 				Current = super.resists.get(i).Current;
+				isConnected = true;
 			}
 			
 			//right terminal
@@ -78,6 +82,7 @@ public class Cabling extends Main{
 			{
 				Voltage = super.resists.get(i).Voltage;
 				Current = super.resists.get(i).Current;
+				isConnected = true;
 			}
 		}
 		
@@ -90,6 +95,7 @@ public class Cabling extends Main{
 				{
 					Voltage = super.transists.get(i).Voltage;
 					Current = super.transists.get(i).Current;
+					isConnected = true;
 				}
 			}
 			
@@ -100,6 +106,7 @@ public class Cabling extends Main{
 				{
 					Voltage = super.transists.get(i).Voltage;
 					Current = super.transists.get(i).Current;
+					isConnected = true;
 				}
 			}
 		}
@@ -113,6 +120,7 @@ public class Cabling extends Main{
 				{
 					Voltage = super.switches.get(i).Voltage;
 					Current = super.switches.get(i).Current;
+					isConnected = true;
 				}
 			}
 			
@@ -123,9 +131,20 @@ public class Cabling extends Main{
 				{
 					Voltage = super.switches.get(i).Voltage;
 					Current = super.switches.get(i).Current;
+					isConnected = true;
 				}
 			}
 		}
+		
+		
+		if (isConnected == false)
+		{
+			Voltage = 0;
+			Current = 0;
+		}
+		
+		
+		isConnected = false;
 	}
 	
 	

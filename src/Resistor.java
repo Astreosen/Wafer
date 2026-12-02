@@ -10,6 +10,7 @@ public class Resistor extends Main{
 	public double Resistance = 10;
 	public double temperature = 21;
 	public boolean isNew = true;
+	public boolean isConnected = false;
 	
 	Resistor(double Res)
 	{
@@ -31,12 +32,18 @@ public class Resistor extends Main{
 			{
 				Voltage = super.cable.get(i).Voltage;
 				Current = Voltage/Resistance;
-				System.out.println(Current + " Amps");
-				System.out.println(Voltage + " Volts R");
+				isConnected = true;
 			}
 		}
 		
+		if (isConnected == false)
+		{
+			Voltage = 0;
+			Current = 0;
+		}
 		
+		
+		isConnected = false;
 	}
 
 }

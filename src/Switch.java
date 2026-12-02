@@ -8,6 +8,7 @@ public class Switch extends Main {
 	public double temperature = 21;
 	public boolean isNew = true;
 	public boolean isOn = false;
+	public boolean isConnected = false;
 	
 	public void Physics()
 	{
@@ -23,8 +24,18 @@ public class Switch extends Main {
 				{
 					Voltage = super.cable.get(i).Voltage;
 					Current = super.cable.get(i).Current;
+					isConnected = true;
 				}
 			}
 		}
+		
+		if (isConnected == false)
+		{
+			Voltage = 0;
+			Current = 0;
+		}
+		
+		
+		isConnected = false;
 	}
 }
