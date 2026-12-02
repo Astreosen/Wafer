@@ -11,6 +11,7 @@ public class Main {
 	public static ArrayList<Transistor> transists = new ArrayList<>();
 	public static ArrayList<Cabling> cable = new ArrayList<>();
 	public static ArrayList<Power> power = new ArrayList<>();
+	public static ArrayList<Switch> switches = new ArrayList<>();
 	public static boolean canPlace = true;
 	public static void main(String[] args)
 	{
@@ -25,8 +26,8 @@ public class Main {
 		resists.get(0).Ox = 999999999;
 		resists.get(0).Oy = 999999999;
 		
-		transists.add(new Transistor());
-		transists.get(0).isNew = false;
+		switches.add(new Switch());
+		switches.get(0).isNew = false;
 		Button Cbutton = new Button("Cable");
 		Cbutton.addActionListener(e -> {
 			if (framer.pane.deletionMode == false)
@@ -103,6 +104,16 @@ public class Main {
 		});
 		framer.pane.add(Tbutton); 
 		
+		Button Sbutton = new Button("Switch");
+		Sbutton.addActionListener(e -> {
+			if (framer.pane.deletionMode == false)
+			{
+				removeDupes();
+				switches.add(new Switch());
+			}
+			framer.pane.requestFocusInWindow();
+		});
+		framer.pane.add(Sbutton); 
 		for (int c = 0; c < cable.size(); c++)
 		{
 			if (cable.get(c).x.size() <= cable.get(c).changedVals + 1)
@@ -131,8 +142,10 @@ public class Main {
 					{transists.remove(framer.pane.indexToDelete);}
 					
 					if (framer.pane.listToDeleteFrom == 'C')
-					{System.out.println("deleted");
-						cable.remove(framer.pane.indexToDelete);}
+					{cable.remove(framer.pane.indexToDelete);}
+					
+					if (framer.pane.listToDeleteFrom == 'S')
+					{switches.remove(framer.pane.indexToDelete);}
 					
 					framer.pane.indexToDelete = -1;
 					framer.pane.listToDeleteFrom = 'n';
@@ -145,6 +158,7 @@ public class Main {
 		framer.pane.cable = cable;
 		framer.pane.power = power;
 		framer.pane.transists = transists;
+		framer.pane.Pswitches = switches;
 		framer.pane.requestFocusInWindow();
 		framer.setVisible(true);
 	}
@@ -184,6 +198,15 @@ public class Main {
 			if (transists.get(i).isNew == true)
 			{
 				transists.remove(i);
+				i--;
+			}
+		}
+		
+		for(int i = 0; i < switches.size(); i++)
+		{
+			if (switches.get(i).isNew == true)
+			{
+				switches.remove(i);
 				i--;
 			}
 		}

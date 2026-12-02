@@ -103,6 +103,29 @@ public class Cabling extends Main{
 				}
 			}
 		}
+		
+		for (int i = 0; i < super.switches.size(); i++)
+		{
+			//left terminal
+			if (((super.switches.get(i).Ox - 67 == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox - 67 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))) && super.switches.get(i).Voltage != 0)
+			{
+				if (super.switches.get(i).isOn == true)
+				{
+					Voltage = super.switches.get(i).Voltage;
+					Current = super.switches.get(i).Current;
+				}
+			}
+			
+			//right terminal
+			if (((super.switches.get(i).Ox + 52  == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox + 52 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))) && super.switches.get(i).Voltage != 0)
+			{
+				if (super.switches.get(i).isOn == true)
+				{
+					Voltage = super.switches.get(i).Voltage;
+					Current = super.switches.get(i).Current;
+				}
+			}
+		}
 	}
 	
 	

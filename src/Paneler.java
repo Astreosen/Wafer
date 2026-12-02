@@ -17,6 +17,7 @@ public class Paneler extends JPanel {
 	ArrayList<Cabling> cable = new ArrayList<>();
 	ArrayList<Power> power = new ArrayList<>();
 	ArrayList<Transistor> transists = new ArrayList<>();
+	ArrayList<Switch> Pswitches = new ArrayList<>();
 	private int x = 0;
 	private int y = 0;
 	
@@ -62,6 +63,20 @@ public class Paneler extends JPanel {
 							{
 								Presists.get(p).Ox = px;
 								Presists.get(p).Oy = py;
+							}
+							
+						}
+						
+						for (int p = 0; p < Pswitches.size(); p++)
+						{
+							x = e.getX(); 
+							y = e.getY();	
+							px = x;
+							py = y;
+							if (Pswitches.get(p).isNew == true)
+							{
+								Pswitches.get(p).Ox = px;
+								Pswitches.get(p).Oy = py;
 							}
 							
 						}
@@ -158,6 +173,26 @@ public class Paneler extends JPanel {
 										tx = transists.get(z).Ox;
 										ty = transists.get(z).Oy + (transists.get(z).height / 2) + 20;
 									}
+								}
+								
+								for (int z = 0; z < Pswitches.size(); z++)
+								{
+									Pswitches.get(z).Physics();
+									if (Math.abs(Pswitches.get(z).Ox - 67 - x) <=10 &&  Math.abs(Pswitches.get(z).Oy - y) <= 10)
+									{
+										x = Pswitches.get(z).Ox - 67;
+										y = Pswitches.get(z).Oy;
+										
+										tx = Pswitches.get(z).Ox - 67;
+										ty = Pswitches.get(z).Oy;
+									} else if(Math.abs(Pswitches.get(z).Ox + 52 - x) <=10 &&  Math.abs(Pswitches.get(z).Oy - y) <= 10)
+									{
+										x = Pswitches.get(z).Ox + 52;
+										y = Pswitches.get(z).Oy;
+										
+										tx = Pswitches.get(z).Ox + 52;
+										ty = Pswitches.get(z).Oy;
+									} 
 								}
 								
 								for (int z = 0; z < Presists.size(); z++)
@@ -259,6 +294,30 @@ public class Paneler extends JPanel {
 							listToDeleteFrom = 'R';
 						}
 					}
+					
+					for (int i = 0; i < Pswitches.size(); i++)
+					{
+						if ((x > Pswitches.get(i).Ox - 45 && x < Pswitches.get(i).Ox + 30) && (y > Pswitches.get(i).Oy - 20 && y < Pswitches.get(i).Oy + 20))
+						{
+							indexToDelete = i;
+							listToDeleteFrom = 'S';
+						}
+					}
+				}
+				
+				for (int i = 0; i < Pswitches.size(); i++)
+				{
+					if ((x > Pswitches.get(i).Ox - 45 && x < Pswitches.get(i).Ox + 30) && (y > Pswitches.get(i).Oy - 20 && y < Pswitches.get(i).Oy + 20) && deletionMode == false)
+					{
+						if (Pswitches.get(i).isOn == false)
+						{
+							Pswitches.get(i).isOn = true;
+						}	else if (Pswitches.get(i).isOn == true)
+						{
+							Pswitches.get(i).isOn = false;
+						}
+						
+					}
 				}
 				for (int p = 0; p < power.size(); p++)
 				{
@@ -283,6 +342,15 @@ public class Paneler extends JPanel {
 					if (transists.get(p).isNew == true)
 					{
 						transists.get(p).isNew = false;
+					}
+				}
+				
+				for (int p = 0; p < Pswitches.size(); p++)
+				{
+					Pswitches.get(p).Physics();
+					if (Pswitches.get(p).isNew == true)
+					{
+						Pswitches.get(p).isNew = false;
 					}
 				}
 				
@@ -447,6 +515,25 @@ public class Paneler extends JPanel {
 			if (transists.get(i).isOn == false)
 			{
 				A.drawString("off", transists.get(i).Ox - 20, transists.get(i).Oy  + (transists.get(i).height / 2) - 2);
+			}
+		}
+		
+		for(int i = 0; i < Pswitches.size(); i++)
+		{
+			Pswitches.get(i).Physics();
+					
+			A.drawOval(Pswitches.get(i).Ox - 45, Pswitches.get(i).Oy - 7, 15, 15);
+			A.drawOval(Pswitches.get(i).Ox + 15, Pswitches.get(i).Oy - 7, 15, 15);
+			A.drawLine(Pswitches.get(i).Ox - 45, Pswitches.get(i).Oy, Pswitches.get(i).Ox - 67, Pswitches.get(i).Oy);
+			A.drawLine(Pswitches.get(i).Ox + 30, Pswitches.get(i).Oy, Pswitches.get(i).Ox + 52, Pswitches.get(i).Oy);
+			
+			if (Pswitches.get(i).isOn == true)
+			{
+				A.drawLine(Pswitches.get(i).Ox - 30, Pswitches.get(i).Oy, Pswitches.get(i).Ox + 15, Pswitches.get(i).Oy);
+			}
+			if (Pswitches.get(i).isOn == false)
+			{
+				A.drawLine(Pswitches.get(i).Ox - 30, Pswitches.get(i).Oy, Pswitches.get(i).Ox + 15, Pswitches.get(i).Oy - 20);
 			}
 		}
 	}
