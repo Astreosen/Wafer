@@ -15,6 +15,7 @@ Objects to Play Around With
 - Power
 - Resistors
 - Transistors
+- Switches
 
 Features: 
 - Place Down Objects
@@ -27,5 +28,5 @@ Press enter to finish placing cables.
 Press delete to toggle Deletion Mode
 
 KNOWN ISSUES: 
-- Power not behaving correctly
+- Power not behaving correctly (fixedish)
 - some other stuff that I don't remember at the moment
