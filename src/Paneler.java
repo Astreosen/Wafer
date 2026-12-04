@@ -150,7 +150,6 @@ public class Paneler extends JPanel {
 								
 								for (int z = 0; z < transists.size(); z++)
 								{
-									transists.get(z).Physics();
 									if (Math.abs((transists.get(z).Ox - (transists.get(z).width / 2) - 20) - x) <=10 &&  Math.abs(transists.get(z).Oy - y) <= 10)
 									{
 										x = transists.get(z).Ox - (transists.get(z).width / 2) - 20;
@@ -177,7 +176,6 @@ public class Paneler extends JPanel {
 								
 								for (int z = 0; z < Pswitches.size(); z++)
 								{
-									Pswitches.get(z).Physics();
 									if (Math.abs(Pswitches.get(z).Ox - 67 - x) <=10 &&  Math.abs(Pswitches.get(z).Oy - y) <= 10)
 									{
 										x = Pswitches.get(z).Ox - 67;
@@ -197,7 +195,6 @@ public class Paneler extends JPanel {
 								
 								for (int z = 0; z < Presists.size(); z++)
 								{
-									Presists.get(z).Physics();
 									if (Math.abs((Presists.get(z).Ox + (Presists.get(z).Lx))- tx) <= 10 && Math.abs((Presists.get(z).Oy) - ty) <= 10)
 									{
 										x = Presists.get(z).Ox + (Presists.get(z).Lx);
@@ -329,7 +326,6 @@ public class Paneler extends JPanel {
 				
 				for (int p = 0; p < Presists.size(); p++)
 				{
-					Presists.get(p).Physics();
 					if (Presists.get(p).isNew == true)
 					{
 						Presists.get(p).isNew = false;
@@ -338,7 +334,6 @@ public class Paneler extends JPanel {
 				
 				for (int p = 0; p < transists.size(); p++)
 				{
-					transists.get(p).Physics();
 					if (transists.get(p).isNew == true)
 					{
 						transists.get(p).isNew = false;
@@ -347,7 +342,6 @@ public class Paneler extends JPanel {
 				
 				for (int p = 0; p < Pswitches.size(); p++)
 				{
-					Pswitches.get(p).Physics();
 					if (Pswitches.get(p).isNew == true)
 					{
 						Pswitches.get(p).isNew = false;
@@ -356,7 +350,6 @@ public class Paneler extends JPanel {
 				
 				for (int c = 0; c < cable.size(); c++)
 				{
-					cable.get(c).Physics();
 					if (cable.get(c).isNew == true)
 					{
 						if (cable.get(c).changedVals < cable.get(c).x.size())
@@ -469,8 +462,6 @@ public class Paneler extends JPanel {
 			for (int i = 0; i < cable.get(c).x.size() - 1; i++)
 			{
 			A.drawLine(cable.get(c).x.get(i), cable.get(c).y.get(i), cable.get(c).x.get(i + 1), cable.get(c).y.get(i + 1));
-			cable.get(c).Physics();
-			cable.get(c).Physics();
 			int yes = (cable.get(c).x.size() / 2) - 1;
 			A.drawString(cable.get(c).Voltage + " Volts", cable.get(c).x.get(yes), cable.get(c).y.get(yes));
 			A.drawString(cable.get(c).Current + " Amps", cable.get(c).x.get(yes), cable.get(c).y.get(yes) + 20);
@@ -483,13 +474,12 @@ public class Paneler extends JPanel {
 			A.drawLine(power.get(i).Ox + 30, power.get(i).Oy, power.get(i).Ox - 30, power.get(i).Oy);
 			A.drawLine(power.get(i).Ox + 15, power.get(i).Oy + 10, power.get(i).Ox - 15, power.get(i).Oy + 10);
 			A.drawString(power.get(i).Voltage + " Volts", power.get(i).Ox + 15, power.get(i).Oy + 10);
+			power.get(i).PhysicsChain();
 		}
 		
 		//Draw Resistors
 		for(int i = 0; i < Presists.size(); i++)
 		{
-			Presists.get(i).Physics();
-			
 		A.drawLine(Presists.get(i).Ox - Presists.get(i).Lx, Presists.get(i).Oy, Presists.get(i).Ox - Presists.get(i).Lx + (Presists.get(i).Lx/2), Presists.get(i).Oy);
 		A.drawOval(Presists.get(i).Ox - Presists.get(i).Lx + (Presists.get(i).Lx/2), Presists.get(i).Oy - 10, 40, 20);
 		A.drawLine(Presists.get(i).Ox + Presists.get(i).Rx, Presists.get(i).Oy, Presists.get(i).Ox + Presists.get(i).Rx - (Presists.get(i).Rx/2), Presists.get(i).Oy);
@@ -501,8 +491,6 @@ public class Paneler extends JPanel {
 		//Draw Transistors
 		for(int i = 0; i < transists.size(); i++)
 		{
-			transists.get(i).Physics();
-					
 			A.drawRect(transists.get(i).Ox - (transists.get(i).width / 2), transists.get(i).Oy - (transists.get(i).height / 2), transists.get(i).width, transists.get(i).height);
 			A.drawLine(transists.get(i).Ox - (transists.get(i).width / 2), transists.get(i).Oy, transists.get(i).Ox - (transists.get(i).width / 2) - 20, transists.get(i).Oy);
 			A.drawLine(transists.get(i).Ox + (transists.get(i).width / 2), transists.get(i).Oy, transists.get(i).Ox + (transists.get(i).width / 2) + 20, transists.get(i).Oy);
@@ -519,9 +507,7 @@ public class Paneler extends JPanel {
 		}
 		
 		for(int i = 0; i < Pswitches.size(); i++)
-		{
-			Pswitches.get(i).Physics();
-					
+		{		
 			A.drawOval(Pswitches.get(i).Ox - 45, Pswitches.get(i).Oy - 7, 15, 15);
 			A.drawOval(Pswitches.get(i).Ox + 15, Pswitches.get(i).Oy - 7, 15, 15);
 			A.drawLine(Pswitches.get(i).Ox - 45, Pswitches.get(i).Oy, Pswitches.get(i).Ox - 67, Pswitches.get(i).Oy);

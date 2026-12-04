@@ -10,7 +10,7 @@ public class Switch extends Main {
 	public boolean isOn = false;
 	public boolean isConnected = false;
 	
-	public void Physics()
+	public void Physics(Cabling cab)
 	{
 		for (int i = 0; i < super.cable.size(); i++)
 		{
@@ -25,6 +25,10 @@ public class Switch extends Main {
 					Voltage = super.cable.get(i).Voltage;
 					Current = super.cable.get(i).Current;
 					isConnected = true;
+					if (super.cable.get(i) == cab)
+					{
+						super.cable.get(i).Physics(null);
+					}
 				}
 			}
 		}

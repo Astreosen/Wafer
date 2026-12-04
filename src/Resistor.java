@@ -18,7 +18,7 @@ public class Resistor extends Main{
 		isNew = true;
 	}
 
-	public void Physics()
+	public void Physics(Cabling cab)
 	{
 		//System.out.println(Voltage);
 		for (int i = 0; i < super.cable.size(); i++)
@@ -33,6 +33,10 @@ public class Resistor extends Main{
 				Voltage = super.cable.get(i).Voltage;
 				Current = Voltage/Resistance;
 				isConnected = true;
+				if (super.cable.get(i) == cab)
+				{
+					super.cable.get(i).Physics(null);
+				}
 			}
 		}
 		

@@ -26,7 +26,7 @@ public class Cabling extends Main{
 	
 	
 	
-	public void Physics()
+	public void Physics(Cabling cab)
 	{
 		if (x.isEmpty() || y.isEmpty()) return;
 		
@@ -42,11 +42,16 @@ public class Cabling extends Main{
 				continue;
 			}
 			
+			
 			if (((Math.abs(super.cable.get(i).x.get(0) - x.get(0)) <= 10 && Math.abs(super.cable.get(i).y.get(0) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(0) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(0) - y.get(y.size() - 1)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(0)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(y.size() - 1)) <= tol)) && super.cable.get(i).Voltage != 0)
 			{
 				Voltage = super.cable.get(i).Voltage;
 				Current = super.cable.get(i).Current;
 				isConnected = true;
+				if (cab != this)
+				{
+					super.cable.get(i).Physics(this);
+				}
 			}
 		}
 		//power
@@ -75,6 +80,7 @@ public class Cabling extends Main{
 				Voltage = super.resists.get(i).Voltage;
 				Current = super.resists.get(i).Current;
 				isConnected = true;
+				super.resists.get(i).Physics(this);
 			}
 			
 			//right terminal
@@ -83,6 +89,7 @@ public class Cabling extends Main{
 				Voltage = super.resists.get(i).Voltage;
 				Current = super.resists.get(i).Current;
 				isConnected = true;
+				super.resists.get(i).Physics(this);
 			}
 		}
 		
@@ -96,6 +103,7 @@ public class Cabling extends Main{
 					Voltage = super.transists.get(i).Voltage;
 					Current = super.transists.get(i).Current;
 					isConnected = true;
+					super.transists.get(i).Physics(this);
 				}
 			}
 			
@@ -107,6 +115,7 @@ public class Cabling extends Main{
 					Voltage = super.transists.get(i).Voltage;
 					Current = super.transists.get(i).Current;
 					isConnected = true;
+					super.transists.get(i).Physics(this);
 				}
 			}
 		}
@@ -121,6 +130,7 @@ public class Cabling extends Main{
 					Voltage = super.switches.get(i).Voltage;
 					Current = super.switches.get(i).Current;
 					isConnected = true;
+					super.switches.get(i).Physics(this);
 				}
 			}
 			
@@ -132,6 +142,7 @@ public class Cabling extends Main{
 					Voltage = super.switches.get(i).Voltage;
 					Current = super.switches.get(i).Current;
 					isConnected = true;
+					super.switches.get(i).Physics(this);
 				}
 			}
 		}
@@ -146,11 +157,4 @@ public class Cabling extends Main{
 		
 		isConnected = false;
 	}
-	
-	
-	
-	  
-
-	
-	
 }

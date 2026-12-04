@@ -34,7 +34,6 @@ public class Main {
 			{
 				removeDupes();
 				cable.add(new Cabling());
-				cable.get(cable.size()-1).Physics();
 			}
 			framer.pane.requestFocusInWindow();
 			
@@ -151,11 +150,6 @@ public class Main {
 					framer.pane.listToDeleteFrom = 'n';
 				}
 			}
-			int i = (int)(Math.random() * 100);
-			if (i < 2)
-			{
-				GreatReset();
-			}
 		});
 		deleteTimer.start();
 		
@@ -214,33 +208,6 @@ public class Main {
 				switches.remove(i);
 				i--;
 			}
-		}
-	}
-	
-	public static void GreatReset()
-	{
-		for (int c = 0; c < cable.size(); c++)
-		{
-			cable.get(c).Voltage = 0;
-			cable.get(c).Current = 0;
-		}
-		
-		for(int i = 0; i < resists.size(); i++)
-		{
-			resists.get(i).Voltage = 0;
-			resists.get(i).Current = 0;
-		}
-		
-		for(int i = 0; i < transists.size(); i++)
-		{
-			transists.get(i).Voltage = 0;
-			transists.get(i).Current = 0;
-		}
-		
-		for(int i = 0; i < switches.size(); i++)
-		{
-			switches.get(i).Voltage = 0;
-			switches.get(i).Current = 0;
 		}
 	}
 }  
