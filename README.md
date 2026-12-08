@@ -22,7 +22,7 @@ Objects to Play Around With
 
 Features: 
 - Place Down Objects
-- Delete Objects (IN PROGRESS)
+- Delete Objects
 - Export/Import circuits (IN THE FUTURE)
 
 HOW TO USE: 
@@ -31,5 +31,5 @@ Press enter to finish placing cables.
 Press delete to toggle Deletion Mode
 
 KNOWN ISSUES: 
-- Power not behaving correctly (fixedish)
+- Power not behaving correctly (IN PROGRESS)
 - some other stuff that I don't remember at the moment
