@@ -18,8 +18,10 @@ public class Resistor extends Main{
 		isNew = true;
 	}
 
-	public void Physics(Cabling cab)
+	public void Physics(Cabling cab, Double v, Double c)
 	{
+		Voltage = v;
+		Current = v/Resistance;
 		//System.out.println(Voltage);
 		for (int i = 0; i < super.cable.size(); i++)
 		{
@@ -30,12 +32,11 @@ public class Resistor extends Main{
 			}
 			if ((((super.cable.get(i).x.get(0) == Ox + Lx && super.cable.get(i).y.get(0) == Oy) || (super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) == Ox - Rx && super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) == Oy)) || ((super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) == Ox + Lx && super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) == Oy) || (super.cable.get(i).x.get(0) == Ox - Rx && super.cable.get(i).y.get(0) == Oy))) && super.cable.get(i).Voltage !=0)
 			{
-				Voltage = super.cable.get(i).Voltage;
 				Current = Voltage/Resistance;
 				isConnected = true;
-				if (super.cable.get(i) == cab)
+				if (super.cable.get(i) != cab)
 				{
-					super.cable.get(i).Physics(null);
+					super.cable.get(i).Physics(this, Voltage, Current);
 				}
 			}
 		}

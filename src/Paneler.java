@@ -309,9 +309,11 @@ public class Paneler extends JPanel {
 						if (Pswitches.get(i).isOn == false)
 						{
 							Pswitches.get(i).isOn = true;
+							RerunPhysics();
 						}	else if (Pswitches.get(i).isOn == true)
 						{
 							Pswitches.get(i).isOn = false;
+							RerunPhysics();
 						}
 						
 					}
@@ -521,6 +523,14 @@ public class Paneler extends JPanel {
 			{
 				A.drawLine(Pswitches.get(i).Ox - 30, Pswitches.get(i).Oy, Pswitches.get(i).Ox + 15, Pswitches.get(i).Oy - 20);
 			}
+		}
+	}
+	
+	public void RerunPhysics()
+	{
+		for(int i = 0; i < power.size(); i++)
+		{
+			power.get(i).PhysicsChain();
 		}
 	}
 }

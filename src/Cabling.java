@@ -26,8 +26,12 @@ public class Cabling extends Main{
 	
 	
 	
-	public void Physics(Cabling cab)
+	public void Physics(Object cab, Double v, Double c)
 	{
+		isConnected = false;
+		Voltage = v;
+		Current = c;
+		
 		if (x.isEmpty() || y.isEmpty()) return;
 		
 		for (int i = 0; i < super.cable.size(); i++)
@@ -43,14 +47,15 @@ public class Cabling extends Main{
 			}
 			
 			
-			if (((Math.abs(super.cable.get(i).x.get(0) - x.get(0)) <= 10 && Math.abs(super.cable.get(i).y.get(0) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(0) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(0) - y.get(y.size() - 1)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(0)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(y.size() - 1)) <= tol)) && super.cable.get(i).Voltage != 0)
+			if (((Math.abs(super.cable.get(i).x.get(0) - x.get(0)) <= 10 && Math.abs(super.cable.get(i).y.get(0) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(0) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(0) - y.get(y.size() - 1)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(0)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(0)) <= tol) || (Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size() - 1) - x.get(x.size() - 1)) <= tol && Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size() - 1) - y.get(y.size() - 1)) <= tol)))
 			{
-				Voltage = super.cable.get(i).Voltage;
-				Current = super.cable.get(i).Current;
-				isConnected = true;
-				if (cab != this)
+				if (super.cable.get(i).Voltage != 0)
 				{
-					super.cable.get(i).Physics(this);
+					isConnected = true;
+				}
+				if (cab != super.cable.get(i))
+				{
+					super.cable.get(i).Physics(this, Voltage, Current);
 				}
 			}
 		}
@@ -75,47 +80,67 @@ public class Cabling extends Main{
 		for (int i = 0; i < super.resists.size(); i++)
 		{
 			//left terminal
-			if (((super.resists.get(i).Ox - super.resists.get(i).Rx == x.get(0) && super.resists.get(i).Oy == y.get(0)) || (super.resists.get(i).Ox - super.resists.get(i).Rx == x.get(x.size() - 1) && super.resists.get(i).Oy == y.get(y.size() - 1))) && super.resists.get(i).Voltage != 0)
+			if (((super.resists.get(i).Ox - super.resists.get(i).Rx == x.get(0) && super.resists.get(i).Oy == y.get(0)) || (super.resists.get(i).Ox - super.resists.get(i).Rx == x.get(x.size() - 1) && super.resists.get(i).Oy == y.get(y.size() - 1))))
 			{
-				Voltage = super.resists.get(i).Voltage;
-				Current = super.resists.get(i).Current;
-				isConnected = true;
-				super.resists.get(i).Physics(this);
+				if (super.resists.get(i) != cab)
+				{
+
+					super.resists.get(i).Physics(this, Voltage, Current);
+				}
+				if (super.resists.get(i).Voltage != 0)
+				{
+					isConnected = true;
+				}
 			}
 			
 			//right terminal
-			if (((super.resists.get(i).Ox + super.resists.get(i).Lx == x.get(0) && super.resists.get(i).Oy == y.get(0)) || (super.resists.get(i).Ox + super.resists.get(i).Lx == x.get(x.size() - 1) && super.resists.get(i).Oy == y.get(y.size() - 1))) && super.resists.get(i).Voltage != 0)
+			if (((super.resists.get(i).Ox + super.resists.get(i).Lx == x.get(0) && super.resists.get(i).Oy == y.get(0)) || (super.resists.get(i).Ox + super.resists.get(i).Lx == x.get(x.size() - 1) && super.resists.get(i).Oy == y.get(y.size() - 1))))
 			{
-				Voltage = super.resists.get(i).Voltage;
-				Current = super.resists.get(i).Current;
-				isConnected = true;
-				super.resists.get(i).Physics(this);
+				if (super.resists.get(i) != cab)
+				{
+
+					super.resists.get(i).Physics(this, Voltage, Current);
+				}
+				if (super.resists.get(i).Voltage != 0)
+				{
+					isConnected = true;
+				}
 			}
 		}
 		
 		for (int i = 0; i < super.transists.size(); i++)
 		{
 			//left terminal
-			if (((super.transists.get(i).Ox - (super.transists.get(i).width/2)-20 == x.get(0) && super.transists.get(i).Oy == y.get(0)) || (super.transists.get(i).Ox  - (super.transists.get(i).width/2)-20 == x.get(x.size() - 1) && super.transists.get(i).Oy == y.get(y.size() - 1))) && super.transists.get(i).Voltage != 0)
+			if (((super.transists.get(i).Ox - (super.transists.get(i).width/2)-20 == x.get(0) && super.transists.get(i).Oy == y.get(0)) || (super.transists.get(i).Ox  - (super.transists.get(i).width/2)-20 == x.get(x.size() - 1) && super.transists.get(i).Oy == y.get(y.size() - 1))))
 			{
 				if (super.transists.get(i).isOn == true)
 				{
-					Voltage = super.transists.get(i).Voltage;
-					Current = super.transists.get(i).Current;
-					isConnected = true;
-					super.transists.get(i).Physics(this);
+					if (super.transists.get(i) != cab)
+					{
+
+					super.transists.get(i).Physics(this, Voltage, Current);
+					}
+					if (super.transists.get(i).Voltage != 0)
+					{
+						isConnected = true;
+					}
 				}
 			}
 			
 			//right terminal
-			if (((super.transists.get(i).Ox  + (super.transists.get(i).width/2)+20 == x.get(0) && super.transists.get(i).Oy == y.get(0)) || (super.transists.get(i).Ox + (super.transists.get(i).width/2)+20 == x.get(x.size() - 1) && super.transists.get(i).Oy == y.get(y.size() - 1))) && super.transists.get(i).Voltage != 0)
+			if (((super.transists.get(i).Ox  + (super.transists.get(i).width/2)+20 == x.get(0) && super.transists.get(i).Oy == y.get(0)) || (super.transists.get(i).Ox + (super.transists.get(i).width/2)+20 == x.get(x.size() - 1) && super.transists.get(i).Oy == y.get(y.size() - 1))))
 			{
 				if (super.transists.get(i).isOn == true)
 				{
-					Voltage = super.transists.get(i).Voltage;
-					Current = super.transists.get(i).Current;
-					isConnected = true;
-					super.transists.get(i).Physics(this);
+					if (super.transists.get(i) != cab)
+					{
+
+					super.transists.get(i).Physics(this, Voltage, Current);
+					}
+					if (super.transists.get(i).Voltage != 0)
+					{
+						isConnected = true;
+					}
 				}
 			}
 		}
@@ -123,26 +148,36 @@ public class Cabling extends Main{
 		for (int i = 0; i < super.switches.size(); i++)
 		{
 			//left terminal
-			if (((super.switches.get(i).Ox - 67 == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox - 67 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))) && super.switches.get(i).Voltage != 0)
+			if (((super.switches.get(i).Ox - 67 == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox - 67 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))))
 			{
 				if (super.switches.get(i).isOn == true)
 				{
-					Voltage = super.switches.get(i).Voltage;
-					Current = super.switches.get(i).Current;
-					isConnected = true;
-					super.switches.get(i).Physics(this);
+					if (super.switches.get(i) != cab)
+					{
+
+					super.switches.get(i).Physics(this, Voltage, Current);
+					}
+					if (super.switches.get(i).Voltage != 0)
+					{
+						isConnected = true;
+					}
 				}
 			}
 			
 			//right terminal
-			if (((super.switches.get(i).Ox + 52  == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox + 52 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))) && super.switches.get(i).Voltage != 0)
+			if (((super.switches.get(i).Ox + 52  == x.get(0) && super.switches.get(i).Oy == y.get(0)) || (super.switches.get(i).Ox + 52 == x.get(x.size() - 1) && super.switches.get(i).Oy == y.get(y.size() - 1))))
 			{
 				if (super.switches.get(i).isOn == true)
 				{
-					Voltage = super.switches.get(i).Voltage;
-					Current = super.switches.get(i).Current;
-					isConnected = true;
-					super.switches.get(i).Physics(this);
+					if (super.switches.get(i) != cab)
+					{
+					
+					super.switches.get(i).Physics(this, Voltage, Current);
+					}
+					if (super.switches.get(i).Voltage != 0)
+					{
+						isConnected = true;
+					}
 				}
 			}
 		}

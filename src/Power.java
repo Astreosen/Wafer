@@ -32,7 +32,7 @@ public class Power extends Main{
 			}
 			if (((Math.abs(super.cable.get(i).x.get(0) - Ox) < tol) && (Math.abs(super.cable.get(i).y.get(0) - Oy + 18) < tol)) || ((Math.abs(super.cable.get(i).x.get(super.cable.get(i).x.size()-1) - Ox) < tol) && (Math.abs(super.cable.get(i).y.get(super.cable.get(i).y.size()-1) - Oy + 18) < tol)))
 			{
-				super.cable.get(i).Physics(null);
+				super.cable.get(i).Physics(null, Voltage, Current);
 
 			}
 		}

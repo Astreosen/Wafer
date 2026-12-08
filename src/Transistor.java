@@ -11,8 +11,11 @@ public class Transistor extends Main {
 	public boolean isOn = false;
 	public boolean isConnected = false;
 	
-	public void Physics(Cabling cab)
+	public void Physics(Cabling cab, Double v, Double c)
 	{
+		
+		Voltage = v;
+		Current = c;
 		for (int i = 0; i < super.cable.size(); i++)
 		{
 			if (super.cable.get(i).x.size() <= 1)
@@ -23,12 +26,10 @@ public class Transistor extends Main {
 			{
 				if (isOn == true)
 				{
-					Voltage = super.cable.get(i).Voltage;
-					Current = super.cable.get(i).Current;
 					isConnected = true;
-					if (super.cable.get(i) == cab)
+					if (super.cable.get(i) != cab)
 					{
-						super.cable.get(i).Physics(null);
+						super.cable.get(i).Physics(this, Voltage, Current);
 					}
 				}
 			}
